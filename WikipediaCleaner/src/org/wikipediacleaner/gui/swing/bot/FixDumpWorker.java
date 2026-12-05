@@ -32,6 +32,7 @@ import org.wikipediacleaner.api.data.DataManager;
 import org.wikipediacleaner.api.data.Page;
 import org.wikipediacleaner.api.data.analysis.AnalysisPerformance;
 import org.wikipediacleaner.api.data.analysis.PageAnalysis;
+import org.wikipediacleaner.api.dump.DumpFiles;
 import org.wikipediacleaner.api.dump.DumpProcessor;
 import org.wikipediacleaner.api.dump.PageProcessor;
 import org.wikipediacleaner.api.execution.MediaWikiCallable;
@@ -63,7 +64,7 @@ public class FixDumpWorker extends AutomaticFixWorker {
   /**
    * @param wiki Wiki.
    * @param window Window.
-   * @param dumpFile File containing the dump to be analyzed.
+   * @param dumpFile File containing the dump to be analyzed, or directory containing the dump files.
    * @param selectedAlgorithms List of selected algorithms.
    * @param allAlgorithms List of possible algorithms.
    * @param selectedNamespaces List of selected namespaces.
@@ -92,15 +93,21 @@ public class FixDumpWorker extends AutomaticFixWorker {
    */
   @Override
   public Object construct() {
-    if ((dumpFile == null) || !dumpFile.canRead() || !dumpFile.isFile()) {
+    if (!DumpFiles.isPossibleDump(dumpFile)) {
       return null;
     }
     if ((selectedAlgorithms == null) || selectedAlgorithms.isEmpty()) {
       return null;
     }
+    DumpFiles dump = DumpFiles.fromPath(dumpFile);
+    if (dump == null) {
+      return null;
+    }
     CWPageProcessor pageProcessor = new CWPageProcessor(getWikipedia(), this, selectedNamespaces);
     DumpProcessor dumpProcessor = new DumpProcessor(pageProcessor);
-    dumpProcessor.processDump(dumpFile);
+    if (!dumpProcessor.processDump(dump)) {
+      log.warn("Errors occurred while processing dump {}", dump.getName());
+    }
     while (!pageProcessor.hasFinished()) {
       try {
         Thread.sleep(100);

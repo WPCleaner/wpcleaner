@@ -29,6 +29,14 @@ public class DumpHandler extends DefaultHandler {
   }
 
   /**
+   * Reset parsing state, for example after an error in a file.
+   */
+  public void reset() {
+    isInPage = false;
+    pageHandler.reset();
+  }
+
+  /**
    * @param processor Page processor.
    */
   public void setPageProcessor(PageProcessor processor) {

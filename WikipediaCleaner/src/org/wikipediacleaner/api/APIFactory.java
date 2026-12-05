@@ -106,7 +106,10 @@ public class APIFactory {
         build();
   }*/
 
-  private static String userAgent() {
+  /**
+   * @return User agent to use for HTTP requests.
+   */
+  public static String userAgent() {
     return "%s %s (+%s)".formatted(Version.PROGRAM, Version.VERSION, "https://en.wikipedia.org/wiki/User:NicoV/Wikipedia_Cleaner/Documentation");
   }
 }

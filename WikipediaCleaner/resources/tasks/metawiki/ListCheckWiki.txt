@@ -1,7 +1,7 @@
 DoTasks _Common.txt
 Set Prefix [[User:WikiCleanerBot|Bot]]
 Set Namespaces 0
-ListCheckWiki metawiki-$-pages-articles.xml.bz2 wiki:User:NicoV/WCW/WPC_{0}_dump 543 548 551 560 565 569 573
+ListCheckWiki metawiki wiki:User:NicoV/WCW/WPC_{0}_dump 543 548 551 560 565 569 573
 
 Set Prefix [[:en:WP:WCW|Fix_CW_error_#543]]
 FixListCheckWiki User:NicoV/WCW/WPC_543_dump 543

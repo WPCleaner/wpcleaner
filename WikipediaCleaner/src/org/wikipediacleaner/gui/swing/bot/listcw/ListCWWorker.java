@@ -47,6 +47,7 @@ import org.wikipediacleaner.api.data.contents.comment.CommentBuilder;
 import org.wikipediacleaner.api.data.contents.ilink.InternalLinkBuilder;
 import org.wikipediacleaner.api.data.contents.tag.WikiTagType;
 import org.wikipediacleaner.api.data.contents.title.TitleBuilder;
+import org.wikipediacleaner.api.dump.DumpFiles;
 import org.wikipediacleaner.api.dump.DumpProcessor;
 import org.wikipediacleaner.api.dump.PageProcessor;
 import org.wikipediacleaner.api.execution.MediaWikiCallable;
@@ -67,8 +68,11 @@ public class ListCWWorker extends BasicWorker {
   /** Logger CW */
   final static Logger logCW = LoggerFactory.getLogger("DumpAnalysis");
 
-  /** File containing the dump */
+  /** File containing the dump, or directory containing the dump files */
   private final File dumpFile;
+
+  /** Description of the dump being analyzed */
+  private String dumpName;
 
   /** Directory (or file with placeholder for error number) in which the output is written */
   private final File output;
@@ -100,7 +104,7 @@ public class ListCWWorker extends BasicWorker {
   /**
    * @param wiki Wiki.
    * @param window Window.
-   * @param dumpFile File containing the dump to be analyzed.
+   * @param dumpFile File containing the dump to be analyzed, or directory containing the dump files.
    * @param output Directory (or file with placeholder for error number) in which the output is written.
    * @param selectedAlgorithms List of selected algorithms.
    * @param selectedNamespaces List of selected namespaces.
@@ -133,7 +137,7 @@ public class ListCWWorker extends BasicWorker {
   /**
    * @param wiki Wiki.
    * @param window Window.
-   * @param dumpFile File containing the dump to be analyzed.
+   * @param dumpFile File containing the dump to be analyzed, or directory containing the dump files.
    * @param pageName Page name (with placeholder for error number) in which the output is written.
    * @param selectedAlgorithms List of selected algorithms.
    * @param selectedNamespaces List of selected namespaces.
@@ -172,7 +176,7 @@ public class ListCWWorker extends BasicWorker {
    */
   @Override
   public Object construct() {
-    if ((dumpFile == null) || !dumpFile.canRead() || !dumpFile.isFile()) {
+    if (!DumpFiles.isPossibleDump(dumpFile)) {
       return null;
     }
     if ((output == null) && (pageName == null)) {
@@ -189,6 +193,11 @@ public class ListCWWorker extends BasicWorker {
     if ((selectedAlgorithms == null) || selectedAlgorithms.isEmpty()) {
       return null;
     }
+    DumpFiles dump = DumpFiles.fromPath(dumpFile);
+    if (dump == null) {
+      return null;
+    }
+    dumpName = dump.getName();
     CWPageProcessor pageProcessor = new CWPageProcessor(getWikipedia(), this, selectedNamespaces);
     if (onlyRecheck) {
       try {
@@ -214,7 +223,9 @@ public class ListCWWorker extends BasicWorker {
       }
     }
     DumpProcessor dumpProcessor = new DumpProcessor(pageProcessor);
-    dumpProcessor.processDump(dumpFile);
+    if (!dumpProcessor.processDump(dump)) {
+      logCW.warn("Errors occurred while processing dump {}, results may be incomplete", dumpName);
+    }
     while (!pageProcessor.hasFinished()) {
       try {
         Thread.sleep(100);
@@ -265,7 +276,7 @@ public class ListCWWorker extends BasicWorker {
       List<Detection> pagesLeftToSave) {
     pagesLeftToSave.clear();
     StringBuilder buffer = new StringBuilder();
-    buffer.append(CommentBuilder.from("Generated using " + dumpFile.getName()));
+    buffer.append(CommentBuilder.from("Generated using " + dumpName));
     buffer.append("\n");
     long currentLength = buffer.toString().getBytes(StandardCharsets.UTF_8).length;
     ErrorLevel lastLevel = null;

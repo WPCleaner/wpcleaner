@@ -32,14 +32,24 @@ import org.wikipediacleaner.utils.Configuration;
 
 /**
  * WPCleaner dump downloader.
+ * 
+ * <p>Usage:</p>
+ * <ul>
+ *   <li>MediaWiki Content File Exports:
+ *       <code>DumpDownloader &lt;wiki&gt; &lt;base URL&gt; &lt;local directory&gt;</code>,
+ *       for example <code>DumpDownloader frwiki https://dumps.wikimedia.org/other/mediawiki_content_current /data/dumps</code>.
+ *       Files are downloaded in <code>&lt;local directory&gt;/&lt;wiki&gt;/&lt;date&gt;/</code>.</li>
+ *   <li>Legacy XML dumps through FTP:
+ *       <code>DumpDownloader &lt;wiki&gt; &lt;FTP server&gt; &lt;base directory&gt; &lt;local directory&gt; [&lt;file type&gt;]</code>.</li>
+ * </ul>
  */
 public class DumpDownloader {
 
   private final static Logger log = LoggerFactory.getLogger(DumpDownloader.class);
 
-  private final static int CODE_OK = 0;
-  private final static int CODE_NOTHING_TO_DO = 1;
-  private final static int CODE_ERROR = 2;
+  final static int CODE_OK = 0;
+  final static int CODE_NOTHING_TO_DO = 1;
+  final static int CODE_ERROR = 2;
 
   /**
    * @param args Command line arguments.
@@ -63,11 +73,23 @@ public class DumpDownloader {
       currentArg++;
     }
 
-    // Retrieve HTTP server
+    // Retrieve server: FTP server for legacy dumps,
+    // or base URL (http/https) for MediaWiki Content File Exports
+    // (for example https://dumps.wikimedia.org/other/mediawiki_content_current)
     String server = null;
     if (args.length > currentArg) {
       server = args[currentArg];
       currentArg++;
+    }
+
+    // MediaWiki Content File Exports: <wiki> <base URL> <local directory>
+    if ((server != null) && (server.startsWith("http://") || server.startsWith("https://"))) {
+      String localDir = null;
+      if (args.length > currentArg) {
+        localDir = args[currentArg];
+        currentArg++;
+      }
+      System.exit(new ContentExportDownloader(wikiCode, server, localDir).download());
     }
 
     // Retrieve base directory on server

@@ -3,7 +3,7 @@ DoTasks _Common.txt
 # Fix dump
 Set Prefix [[:en:WP:WCW|Fix_CW_error_#538]]
 # Set TimeLimit 30 DOES NOT WORK ON FIXDUMP
-# FixDump C:\Users\Nicolas\Downloads\metawiki-$-pages-articles.xml.bz2 538
+# FixDump C:\Users\Nicolas\Downloads\metawiki 538
 
 # Fix CheckWiki errors
 Set TimeLimit 3600

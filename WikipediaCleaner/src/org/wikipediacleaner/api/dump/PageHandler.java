@@ -55,6 +55,9 @@ public class PageHandler extends DefaultHandler {
   /** True when parsing a revision */
   private boolean isInRevision;
 
+  /** True when parsing a revision contributor (which has its own id) */
+  private boolean isInContributor;
+
   /** True when parsing a revision id */
   private boolean isInRevisionId;
 
@@ -112,7 +115,11 @@ public class PageHandler extends DefaultHandler {
   public void startElement(String uri, String localName, String qName, Attributes attributes) {
     if (isInPage) {
       if (isInRevision) {
-        if (qName.equals("id")) {
+        if (qName.equals("contributor")) {
+          isInContributor = true;
+        } else if (isInContributor) {
+          // Ignore contributor information
+        } else if (qName.equals("id")) {
           isInRevisionId = true;
           revisionId.setLength(0);
         } else if (qName.equals("text")) {
@@ -136,6 +143,7 @@ public class PageHandler extends DefaultHandler {
         }
       } else if (qName.equalsIgnoreCase("revision")) {
         isInRevision = true;
+        isInContributor = false;
         isInRevisionId = false;
         revisionId.setLength(0);
         isInRevisionText = false;
@@ -167,7 +175,11 @@ public class PageHandler extends DefaultHandler {
     }
 
     if (isInRevision) {
-      if (qName.equalsIgnoreCase("revision")) {
+      if (qName.equalsIgnoreCase("contributor")) {
+        isInContributor = false;
+      } else if (isInContributor) {
+        // Ignore contributor information
+      } else if (qName.equalsIgnoreCase("revision")) {
         isInRevision = false;
         isInRevisionId = false;
       } else if (qName.equalsIgnoreCase("id")) {
@@ -258,6 +270,14 @@ public class PageHandler extends DefaultHandler {
   }
 
   /**
+   * Reset parsing state, for example after an error in a file.
+   */
+  public void reset() {
+    isInPage = false;
+    cleanPageInformation();
+  }
+
+  /**
    * Clean current page information.
    */
   private void cleanPageInformation() {
@@ -269,6 +289,7 @@ public class PageHandler extends DefaultHandler {
     pageId.setLength(0);
     redirect.setLength(0);
     isInRevision = false;
+    isInContributor = false;
     isInRevisionId = false;
     revisionId.setLength(0);
     isInRevisionText = false;

@@ -11,6 +11,8 @@ package org.wikipediacleaner.api.dump;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
@@ -26,6 +28,9 @@ import org.xml.sax.InputSource;
 
 /**
  * Wiki dumps processor.
+ * 
+ * <p>Handles both legacy XML dumps (a single file) and
+ * MediaWiki Content File Exports (several files), see {@link DumpFiles}.</p>
  */
 public class DumpProcessor {
 
@@ -47,46 +52,72 @@ public class DumpProcessor {
   /**
    * Process a wiki dump.
    * 
-   * @param file File containing the wiki dump.
+   * @param path File containing the wiki dump, or directory containing the files of the dump.
+   * @return True if every file of the dump has been processed without error.
    */
-  public void processDump(File file) {
-    if (file == null) {
-      return;
+  public boolean processDump(File path) {
+    if (path == null) {
+      return false;
     }
-    FileInputStream fis = null;
-    BufferedInputStream bis = null;
-    BZip2CompressorInputStream bzis = null;
-    try {
-      log.info("Starting dump processing for {}", file.getName());
+    return processDump(DumpFiles.fromPath(path));
+  }
+
+  /**
+   * Process a wiki dump.
+   * 
+   * @param dump Files of the wiki dump.
+   * @return True if every file of the dump has been processed without error.
+   */
+  public boolean processDump(DumpFiles dump) {
+    if (dump == null) {
+      return false;
+    }
+    log.info("Starting dump processing for {} ({} files)", dump.getName(), dump.getFiles().size());
+    DumpHandler dh = new DumpHandler();
+    dh.setPageProcessor(pageProcessor);
+    boolean ok = true;
+    for (File file : dump.getFiles()) {
+      ok &= processFile(file, dh);
+    }
+    log.info("Finishing dump processing for {}", dump.getName());
+    return ok;
+  }
+
+  /**
+   * Process one file of a wiki dump.
+   * 
+   * @param file File of the wiki dump.
+   * @param dh SAX handler.
+   * @return True if the file has been processed without error.
+   */
+  private boolean processFile(File file, DumpHandler dh) {
+    log.info("Starting dump file processing for {}", file.getName());
+    try (InputStream is = openFile(file)) {
       SAXParserFactory factory = SAXParserFactory.newInstance();
       SAXParser parser = factory.newSAXParser();
-      fis = new FileInputStream(file);
-      bis = new BufferedInputStream(fis);
-      bzis = new BZip2CompressorInputStream(bis);
-      Reader reader = new InputStreamReader(bzis, StandardCharsets.UTF_8);
-      InputSource is = new InputSource(reader); 
-      DumpHandler dh = new DumpHandler();
-      dh.setPageProcessor(pageProcessor);
-      parser.parse(is, dh);
-      log.info("Finishing dump processing for {}", file.getName());
+      Reader reader = new InputStreamReader(is, StandardCharsets.UTF_8);
+      parser.parse(new InputSource(reader), dh);
+      log.info("Finishing dump file processing for {}", file.getName());
+      return true;
     } catch (Exception e) {
-      log.error("Error processing dump file", e);
+      log.error("Error processing dump file {}", file.getName(), e);
+      return false;
     } finally {
-      log.info("Closing dump file {}", file.getName());
-      try {
-        if (bzis != null) {
-          bzis.close();
-        }
-        if (bis != null) {
-          bis.close();
-        }
-        if (fis != null) {
-          fis.close();
-        }
-      } catch (Exception e) {
-        log.error("Error closing dump file", e);
-      }
-      log.info("Finished closing dump file {}", file.getName());
+      dh.reset();
     }
+  }
+
+  /**
+   * @param file File of the wiki dump.
+   * @return Stream on the uncompressed content of the file.
+   * @throws IOException Error opening the file.
+   */
+  private InputStream openFile(File file) throws IOException {
+    InputStream is = new BufferedInputStream(new FileInputStream(file));
+    if (file.getName().endsWith(".bz2")) {
+      // Files may be made of several concatenated bzip2 streams
+      return new BZip2CompressorInputStream(is, true);
+    }
+    return is;
   }
 }

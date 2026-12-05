@@ -34,6 +34,7 @@ import org.wikipediacleaner.api.data.ISBNRange;
 import org.wikipediacleaner.api.data.LinterCategory;
 import org.wikipediacleaner.api.data.Namespace;
 import org.wikipediacleaner.api.data.Page;
+import org.wikipediacleaner.api.dump.DumpFiles;
 import org.wikipediacleaner.api.impl.CommentManager;
 import org.wikipediacleaner.gui.swing.basic.BasicWorker;
 import org.wikipediacleaner.gui.swing.basic.BasicWorkerListener;
@@ -729,18 +730,34 @@ public class Bot implements BasicWorkerListener {
   }
 
   /**
-   * @param path Path to the dump file.
-   * @return Dump file.
+   * Find the dump to analyze.
+   * 
+   * <p>The path can be:</p>
+   * <ul>
+   *   <li>a dump file, possibly with a <code>$</code> wildcard to use the most recent one
+   *       (legacy XML dumps, for example <code>frwiki-$-pages-articles.xml.bz2</code>),</li>
+   *   <li>a directory containing a MediaWiki Content File Export
+   *       (for example <code>frwiki/2026-11-01</code>),</li>
+   *   <li>a directory containing dated MediaWiki Content File Exports
+   *       (for example <code>frwiki</code>): the most recent complete one is used.</li>
+   * </ul>
+   * <p>Relative paths are also searched in the directory given by the <code>DUMPS_DIR</code> environment variable.</p>
+   * 
+   * @param path Path to the dump file or directory.
+   * @return Dump file or directory.
    */
   private File getDumpFile(String path) {
     File file = new File(path);
-    if (file.exists() && file.isFile() && file.canRead()) {
+    if (DumpFiles.isPossibleDump(file)) {
       return file;
     }
     if (!file.isAbsolute()) {
       String dumpsDir = System.getenv("DUMPS_DIR");
       if (dumpsDir != null) {
         file = new File(dumpsDir, path);
+        if (DumpFiles.isPossibleDump(file)) {
+          return file;
+        }
       }
     }
     File parent = file.getParentFile();

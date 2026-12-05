@@ -250,6 +250,8 @@ public class ListCWPanel extends JPanel {
     File dumpFile = getDumpFile();
     fileChooser.setCurrentDirectory((dumpFile != null) ? dumpFile.getParentFile() : new File("."));
     fileChooser.setDialogTitle(GT._T("Dump file"));
+    // Content File Exports are made of several files in a directory
+    fileChooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
     int answer = fileChooser.showOpenDialog(getParent());
     if (answer == JFileChooser.APPROVE_OPTION) {
       String pathDumpFile = fileChooser.getSelectedFile().getAbsolutePath();
