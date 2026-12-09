@@ -94,9 +94,11 @@ public class FixDumpWorker extends AutomaticFixWorker {
   @Override
   public Object construct() {
     if (!DumpFiles.isPossibleDump(dumpFile)) {
+      log.error("Dump fix not started: no readable dump at {}", dumpFile);
       return null;
     }
     if ((selectedAlgorithms == null) || selectedAlgorithms.isEmpty()) {
+      log.error("Dump fix not started: no algorithm selected");
       return null;
     }
     DumpFiles dump = DumpFiles.fromPath(dumpFile);

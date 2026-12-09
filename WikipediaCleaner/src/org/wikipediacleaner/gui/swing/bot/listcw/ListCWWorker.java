@@ -177,20 +177,25 @@ public class ListCWWorker extends BasicWorker {
   @Override
   public Object construct() {
     if (!DumpFiles.isPossibleDump(dumpFile)) {
+      log.error("Dump analysis not started: no readable dump at {}", dumpFile);
       return null;
     }
     if ((output == null) && (pageName == null)) {
+      log.error("Dump analysis not started: no output file nor page given");
       return null;
     }
     if (output != null) {
       if (!output.canWrite()) {
+        log.error("Dump analysis not started: output {} is not writable", output);
         return null;
       }
       if (!output.getName().contains("{0}") && !output.isDirectory()) {
+        log.error("Dump analysis not started: output {} is neither a directory nor a name containing {0}", output);
         return null;
       }
     }
     if ((selectedAlgorithms == null) || selectedAlgorithms.isEmpty()) {
+      log.error("Dump analysis not started: no algorithm selected");
       return null;
     }
     DumpFiles dump = DumpFiles.fromPath(dumpFile);

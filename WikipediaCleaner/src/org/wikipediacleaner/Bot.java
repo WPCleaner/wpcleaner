@@ -64,6 +64,8 @@ public class Bot implements BasicWorkerListener {
 
   private final static Logger log = LoggerFactory.getLogger(Bot.class);
 
+  private final static String DUMPS_DIR_VARIABLE = "DUMPS_DIR";
+
   /**
    * @param args Command line arguments.
    */
@@ -751,15 +753,30 @@ public class Bot implements BasicWorkerListener {
     if (DumpFiles.isPossibleDump(file)) {
       return file;
     }
-    if (!file.isAbsolute()) {
-      String dumpsDir = System.getenv("DUMPS_DIR");
-      if (dumpsDir != null) {
-        file = new File(dumpsDir, path);
-        if (DumpFiles.isPossibleDump(file)) {
-          return file;
-        }
+    List<File> triedPaths = new ArrayList<>();
+    triedPaths.add(file.getAbsoluteFile());
+    String dumpsDir = System.getenv(DUMPS_DIR_VARIABLE);
+    if (!file.isAbsolute() && (dumpsDir != null)) {
+      file = new File(dumpsDir, path);
+      if (DumpFiles.isPossibleDump(file)) {
+        return file;
       }
+      triedPaths.add(file.getAbsoluteFile());
     }
+    File legacyDumpFile = findLatestLegacyDumpFile(file);
+    if (legacyDumpFile == null) {
+      log.error(
+          "No dump found for {}: tried {} ({}={})",
+          path, triedPaths, DUMPS_DIR_VARIABLE, dumpsDir);
+    }
+    return legacyDumpFile;
+  }
+
+  /**
+   * @param file Dump file name, with a <code>$</code> wildcard replacing the date.
+   * @return Most recent dump file matching the wildcard, or null if none.
+   */
+  private File findLatestLegacyDumpFile(File file) {
     File parent = file.getParentFile();
     if ((parent == null) || (!parent.exists()) || (!parent.isDirectory())) {
       return null;
