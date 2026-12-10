@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 ""
-"PO-Revision-Date: 2026-11-05 12:06:09+0000\n"
+"PO-Revision-Date: 2026-12-10 12:07:36+0000\n"
 "X-POT-Import-Date: 2026-10-30 14:30:23+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3126,11 +3126,11 @@ msgstr ""
 
 #: org/wikipediacleaner/gui/swing/MainWindow.java:971
 msgid "You must input your username before login"
-msgstr ""
+msgstr "Dir musst Äre Benotzernumm aginn, ier Dir Iech alogge kënnt"
 
 #: org/wikipediacleaner/gui/swing/MainWindow.java:983
 msgid "You must input your password before login"
-msgstr ""
+msgstr "Dir musst Äert Passwuert aginn, ier Dir Iech alogge kënnt"
 
 #: org/wikipediacleaner/gui/swing/MainWindow.java:1090
 #, java-format
