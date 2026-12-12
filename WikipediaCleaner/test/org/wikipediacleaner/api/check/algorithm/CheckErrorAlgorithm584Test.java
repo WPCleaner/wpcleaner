@@ -108,7 +108,9 @@ public class CheckErrorAlgorithm584Test {
   public void testCommentBefore() {
     check("Texte.<!-- Commentaire -->\n{{Clr}}\n{{Palette|Thème}}", "Texte.<!-- Commentaire -->\n\n{{Palette|Thème}}", false);
     check("Texte.\n<!-- Commentaire --> \n\n{{clear}}\n\n{{Palette|Thème}}", "Texte.\n<!-- Commentaire -->\n\n{{Palette|Thème}}", false);
-    check("Texte.\n<!-- Commentaire -->\n\n\n{{Palette|Thème}}", "Texte.\n<!-- Commentaire -->\n\n{{Palette|Thème}}", false);
+    check("Texte.\n<!-- Commentaire -->\n\n\n{{Palette|Thème}}", "Texte.\n<!-- Commentaire -->\n\n{{Palette|Thème}}", true);
+    check("Texte.\n  <!-- Commentaire --> \n\n\n{{Palette|Thème}}", "Texte.\n  <!-- Commentaire -->\n\n{{Palette|Thème}}", true);
+    check("Texte.<!-- Commentaire -->\n\n\n{{Palette|Thème}}", "Texte.<!-- Commentaire -->\n\n{{Palette|Thème}}", false);
     check("<!-- Commentaire -->Texte.\n{{Clr}}\n{{Palette|Thème}}", "<!-- Commentaire -->Texte.\n\n{{Palette|Thème}}", true);
     check("Texte.<!-- Commentaire --><br />\n{{Palette|Thème}}", "Texte.<!-- Commentaire -->\n\n{{Palette|Thème}}", false);
   }

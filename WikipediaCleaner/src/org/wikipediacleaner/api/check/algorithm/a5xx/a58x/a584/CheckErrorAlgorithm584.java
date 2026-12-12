@@ -25,6 +25,7 @@ import org.wikipediacleaner.api.data.Page;
 import org.wikipediacleaner.api.data.PageElementTag;
 import org.wikipediacleaner.api.data.PageElementTemplate;
 import org.wikipediacleaner.api.data.analysis.PageAnalysis;
+import org.wikipediacleaner.api.data.contents.comment.ContentsComment;
 import org.wikipediacleaner.api.data.contents.tag.HtmlTagType;
 import org.wikipediacleaner.i18n.GT;
 
@@ -151,11 +152,41 @@ public class CheckErrorAlgorithm584 extends CheckErrorAlgorithmBase {
     }
     CheckErrorResult errorResult = createCheckErrorResult(analysis, beginIndex, endIndex);
     String replacement = "\n\n" + contents.substring(template.getBeginIndex(), endIndex);
-    boolean automatic = (analysis.comments().getEndsAt(beginIndex) == null);
+    boolean automatic = isAutomaticFixAllowed(analysis, beginIndex, lineJumpElement);
     errorResult.addReplacement(replacement, automatic);
     errors.add(errorResult);
 
     return true;
+  }
+
+  /**
+   * @param analysis Page analysis.
+   * @param beginIndex Begin index of the error.
+   * @param lineJumpElement True if elements used to do line jumps are part of the error.
+   * @return True if the error can be fixed automatically.
+   */
+  private boolean isAutomaticFixAllowed(
+      PageAnalysis analysis,
+      int beginIndex,
+      boolean lineJumpElement) {
+    ContentsComment commentBefore = analysis.comments().getEndsAt(beginIndex);
+    if (commentBefore == null) {
+      return true;
+    }
+    return !lineJumpElement && isAloneOnItsLine(analysis.getContents(), commentBefore);
+  }
+
+  /**
+   * @param contents Page contents.
+   * @param comment Comment followed only by whitespace until the end of its line.
+   * @return True if only whitespace precedes the comment on its line.
+   */
+  private static boolean isAloneOnItsLine(String contents, ContentsComment comment) {
+    int index = comment.getBeginIndex();
+    while ((index > 0) && ((contents.charAt(index - 1) == ' ') || (contents.charAt(index - 1) == '\t'))) {
+      index--;
+    }
+    return (index == 0) || (contents.charAt(index - 1) == '\n');
   }
 
   /**
