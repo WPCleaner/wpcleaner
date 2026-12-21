@@ -9,7 +9,7 @@
 msgid ""
 msgstr ""
 ""
-"PO-Revision-Date: 2026-11-02 12:07:06+0000\n"
+"PO-Revision-Date: 2026-12-21 12:09:00+0000\n"
 "X-POT-Import-Date: 2026-10-30 14:30:23+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2129,19 +2129,19 @@ msgstr "او سانچے جنہاں کوں نظر انداز کرݨا چاہید�
 
 #: org/wikipediacleaner/api/check/algorithm/a5xx/a58x/a584/CheckErrorAlgorithm584.java:258
 msgid "Templates that shouldn't be preceded by multiple line jumps"
-msgstr ""
+msgstr "ایہو جئے سانچے جنہاں توں پہلے کئی سطراں دیاں چھلاں کائنی ہووݨیاں چاہیدیاں"
 
 #: org/wikipediacleaner/api/check/algorithm/a5xx/a58x/a584/CheckErrorAlgorithm584.java:262
 msgid "Template that shouldn't be preceded by multiple line jumps"
-msgstr ""
+msgstr "ایہو جیہا سانچہ جیندے توں پہلے کئی سطراں دیاں چھلاں کائنی ہووݨیاں چاہیدیاں"
 
 #: org/wikipediacleaner/api/check/algorithm/a5xx/a58x/a584/CheckErrorAlgorithm584.java:267
 msgid "Templates used to do line jumps"
-msgstr ""
+msgstr "سطراں دیاں چھلاں کرݨ کیتے ورتے ونڄݨ آلے سانچے"
 
 #: org/wikipediacleaner/api/check/algorithm/a5xx/a58x/a584/CheckErrorAlgorithm584.java:271
 msgid "Template used to do line jumps"
-msgstr ""
+msgstr "سطراں دیاں چھلاں کرݨ کیتے ورتیا ونڄݨ آلا سانچہ"
 
 #: org/wikipediacleaner/api/configuration/CWConfiguration.java:83
 #, java-format
