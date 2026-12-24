@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 ""
-"PO-Revision-Date: 2026-12-21 12:08:58+0000\n"
+"PO-Revision-Date: 2026-12-24 12:08:16+0000\n"
 "X-POT-Import-Date: 2026-10-30 14:30:23+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2282,7 +2282,7 @@ msgstr "Laang Säiten"
 
 #: org/wikipediacleaner/api/constants/EnumQueryPage.java:31
 msgid "Media statistics"
-msgstr ""
+msgstr "Mediestatistiken"
 
 #: org/wikipediacleaner/api/constants/EnumQueryPage.java:32
 msgid "Pages with the most categories"
@@ -2804,7 +2804,7 @@ msgstr "Betribssystem"
 
 #: org/wikipediacleaner/gui/swing/InstallerWindow.java:652
 msgid "System information"
-msgstr ""
+msgstr "Systeminformatiounen"
 
 #: org/wikipediacleaner/gui/swing/InstallerWindow.java:701
 msgid "You must select an installation folder."
