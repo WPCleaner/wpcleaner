@@ -19,7 +19,7 @@ msgstr ""
 "Project-Id-Version: WPCleaner\n"
 "Report-Msgid-Bugs-To: translatewiki.net\n"
 "POT-Creation-Date: 2020-07-04 16:07+0200\n"
-"PO-Revision-Date: 2026-11-02 12:07:03+0000\n"
+"PO-Revision-Date: 2026-12-24 12:08:14+0000\n"
 "Last-Translator: reza <reza.energy@gmail.com>\n"
 "Language-Team: Persian <fa@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -3457,7 +3457,7 @@ msgstr ""
 #: org/wikipediacleaner/gui/swing/OnePageWindow.java:458
 #: org/wikipediacleaner/gui/swing/OnePageWindow.java:460
 msgid "Redo"
-msgstr ""
+msgstr "ازنو"
 
 #: org/wikipediacleaner/gui/swing/OnePageWindow.java:481
 #: org/wikipediacleaner/gui/swing/OnePageWindow.java:483
@@ -4550,7 +4550,7 @@ msgstr ""
 
 #: org/wikipediacleaner/gui/swing/component/simple/PasswordInput.java:61
 msgid "Password:"
-msgstr ""
+msgstr "گذرواژه:"
 
 #: org/wikipediacleaner/gui/swing/component/simple/UserNameSelector.java:62
 msgid "Username:"
