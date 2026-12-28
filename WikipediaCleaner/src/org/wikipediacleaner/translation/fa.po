@@ -19,7 +19,7 @@ msgstr ""
 "Project-Id-Version: WPCleaner\n"
 "Report-Msgid-Bugs-To: translatewiki.net\n"
 "POT-Creation-Date: 2020-07-04 16:07+0200\n"
-"PO-Revision-Date: 2026-12-24 12:08:14+0000\n"
+"PO-Revision-Date: 2026-12-28 12:07:30+0000\n"
 "Last-Translator: reza <reza.energy@gmail.com>\n"
 "Language-Team: Persian <fa@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -4588,7 +4588,7 @@ msgstr ""
 
 #: org/wikipediacleaner/gui/swing/deadlink/DeadLinkListTableModel.java:212
 msgid "Link"
-msgstr ""
+msgstr "پیوند"
 
 #: org/wikipediacleaner/gui/swing/deadlink/DeadLinkListTableModel.java:214
 #: org/wikipediacleaner/gui/swing/linter/LinterErrorListTableModel.java:226
